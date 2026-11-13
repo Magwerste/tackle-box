@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+/* Design tokens. Loch greens for structure, a lure orange for actions. */
+@theme {
+  --color-loch-50: #eef6f5;
+  --color-loch-100: #d5e9e7;
+  --color-loch-200: #a9d2cd;
+  --color-loch-400: #4f9c95;
+  --color-loch-600: #1f6763;
+  --color-loch-800: #0f3d3e;
+  --color-loch-900: #0a2a2b;
+  --color-lure-400: #f39a5b;
+  --color-lure-500: #e8743b;
+  --color-lure-600: #c95c26;
+  --color-sand-50: #f6f4ef;
+  --color-sand-100: #ece8de;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-sand-50 text-loch-900 antialiased dark:bg-loch-900 dark:text-sand-50;
+  }
+}
