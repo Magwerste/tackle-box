@@ -1,0 +1,31 @@
+import type { Species } from '../types/models'
+
+/** Common UK species, seeded into IndexedDB on first launch. */
+export const speciesSeed: Species[] = [
+  { id: 'atlantic-salmon', name: 'Atlantic salmon', latin: 'Salmo salar', habitat: 'migratory' },
+  { id: 'sea-trout', name: 'Sea trout', latin: 'Salmo trutta trutta', habitat: 'migratory' },
+  { id: 'brown-trout', name: 'Brown trout', latin: 'Salmo trutta', habitat: 'freshwater' },
+  { id: 'rainbow-trout', name: 'Rainbow trout', latin: 'Oncorhynchus mykiss', habitat: 'freshwater' },
+  { id: 'pike', name: 'Pike', latin: 'Esox lucius', habitat: 'freshwater' },
+  { id: 'perch', name: 'Perch', latin: 'Perca fluviatilis', habitat: 'freshwater' },
+  { id: 'grayling', name: 'Grayling', latin: 'Thymallus thymallus', habitat: 'freshwater' },
+  { id: 'arctic-charr', name: 'Arctic charr', latin: 'Salvelinus alpinus', habitat: 'freshwater' },
+  { id: 'roach', name: 'Roach', latin: 'Rutilus rutilus', habitat: 'freshwater' },
+  { id: 'common-carp', name: 'Common carp', latin: 'Cyprinus carpio', habitat: 'freshwater' },
+  { id: 'tench', name: 'Tench', latin: 'Tinca tinca', habitat: 'freshwater' },
+  { id: 'bream', name: 'Bream', latin: 'Abramis brama', habitat: 'freshwater' },
+  { id: 'eel', name: 'European eel', latin: 'Anguilla anguilla', habitat: 'migratory' },
+  { id: 'mackerel', name: 'Mackerel', latin: 'Scomber scombrus', habitat: 'sea' },
+  { id: 'pollack', name: 'Pollack', latin: 'Pollachius pollachius', habitat: 'sea' },
+  { id: 'coalfish', name: 'Coalfish (saithe)', latin: 'Pollachius virens', habitat: 'sea' },
+  { id: 'cod', name: 'Cod', latin: 'Gadus morhua', habitat: 'sea' },
+  { id: 'whiting', name: 'Whiting', latin: 'Merlangius merlangus', habitat: 'sea' },
+  { id: 'ballan-wrasse', name: 'Ballan wrasse', latin: 'Labrus bergylta', habitat: 'sea' },
+  { id: 'bass', name: 'European bass', latin: 'Dicentrarchus labrax', habitat: 'sea' },
+  { id: 'dab', name: 'Dab', latin: 'Limanda limanda', habitat: 'sea' },
+  { id: 'flounder', name: 'Flounder', latin: 'Platichthys flesus', habitat: 'sea' },
+  { id: 'plaice', name: 'Plaice', latin: 'Pleuronectes platessa', habitat: 'sea' },
+  { id: 'thornback-ray', name: 'Thornback ray', latin: 'Raja clavata', habitat: 'sea' },
+  { id: 'lesser-spotted-dogfish', name: 'Lesser spotted dogfish', latin: 'Scyliorhinus canicula', habitat: 'sea' },
+  { id: 'conger-eel', name: 'Conger eel', latin: 'Conger conger', habitat: 'sea' },
+]
