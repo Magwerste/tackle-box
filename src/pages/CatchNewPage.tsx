@@ -1,15 +1,20 @@
-import { Camera } from 'lucide-react'
-import EmptyState from '../components/EmptyState'
+import { useNavigate } from 'react-router'
+import CatchForm from '../components/CatchForm'
 import PageHeader from '../components/PageHeader'
+import { addCatch } from '../db/catches'
 
 export default function CatchNewPage() {
+  const navigate = useNavigate()
+
   return (
     <>
       <PageHeader title="Log a catch" />
-      <EmptyState
-        icon={Camera}
-        title="Catch form coming soon"
-        message="Photo, location, species and size will be captured here."
+      <CatchForm
+        submitLabel="Save catch"
+        onSave={async (values) => {
+          await addCatch(values)
+          navigate('/')
+        }}
       />
     </>
   )
