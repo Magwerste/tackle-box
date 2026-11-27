@@ -23,6 +23,6 @@ db.version(1).stores({
 })
 
 // Runs once, the first time the database is created on a device.
-db.on('populate', (tx) => {
-  tx.table('species').bulkAdd(speciesSeed)
+db.on('populate', (transaction) => {
+  transaction.table('species').bulkAdd(speciesSeed)
 })
