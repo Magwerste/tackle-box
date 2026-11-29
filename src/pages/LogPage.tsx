@@ -1,25 +1,47 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Fish } from 'lucide-react'
-import { useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import CatchCard from '../components/CatchCard'
 import EmptyState from '../components/EmptyState'
 import PageHeader from '../components/PageHeader'
-import { listCatches } from '../db/catches'
+import UndoBar from '../components/UndoBar'
+import { listCatches, restoreCatch } from '../db/catches'
 import { db } from '../db/db'
+import type { Catch } from '../types/models'
 
 export default function LogPage() {
+  // The edit screen sends the catch it just deleted in the navigation state.
+  const routerLocation = useLocation()
+  const navigate = useNavigate()
+  const [recentlyDeletedCatch, setRecentlyDeletedCatch] = useState<Catch | undefined>(
+    (routerLocation.state as { deletedCatch?: Catch } | null)?.deletedCatch,
+  )
+
+  // Clear the state so a page refresh does not show the Undo bar again.
+  useEffect(() => {
+    if (routerLocation.state) navigate(routerLocation.pathname, { replace: true, state: null })
+  }, [routerLocation.state, routerLocation.pathname, navigate])
+
+  const dismissUndoBar = useCallback(() => setRecentlyDeletedCatch(undefined), [])
+  async function handleUndoDelete() {
+    if (!recentlyDeletedCatch) return
+    await restoreCatch(recentlyDeletedCatch)
+    setRecentlyDeletedCatch(undefined)
+  }
+
   // useLiveQuery re-runs the query whenever the catches table changes,
   // so adding, editing or deleting anywhere updates this list automatically.
   const catches = useLiveQuery(listCatches)
-  const species = useLiveQuery(() => db.species.toArray())
+  const allSpecies = useLiveQuery(() => db.species.toArray())
 
   const speciesById = useMemo(
-    () => new Map((species ?? []).map((s) => [s.id, s])),
-    [species],
+    () => new Map((allSpecies ?? []).map((speciesRecord) => [speciesRecord.id, speciesRecord])),
+    [allSpecies],
   )
 
-  const speciesCount = useMemo(
-    () => new Set((catches ?? []).map((c) => c.speciesId)).size,
+  const distinctSpeciesCount = useMemo(
+    () => new Set((catches ?? []).map((catchRecord) => catchRecord.speciesId)).size,
     [catches],
   )
 
@@ -45,19 +67,23 @@ export default function LogPage() {
             </div>
             <div className="rounded-2xl bg-white p-4 ring-1 ring-loch-100 dark:bg-loch-800 dark:ring-loch-600">
               <p className="text-sm text-loch-600 dark:text-loch-200">Species</p>
-              <p className="text-3xl font-bold">{speciesCount}</p>
+              <p className="text-3xl font-bold">{distinctSpeciesCount}</p>
             </div>
           </section>
 
           <h2 className="mb-3 text-lg font-semibold">Recent catches</h2>
           <ul className="space-y-3">
-            {catches.map((c) => (
-              <li key={c.id}>
-                <CatchCard record={c} species={speciesById.get(c.speciesId)} />
+            {catches.map((catchRecord) => (
+              <li key={catchRecord.id}>
+                <CatchCard catchRecord={catchRecord} species={speciesById.get(catchRecord.speciesId)} />
               </li>
             ))}
           </ul>
         </>
+      )}
+
+      {recentlyDeletedCatch && (
+        <UndoBar message="Catch deleted" onUndo={handleUndoDelete} onDismiss={dismissUndoBar} />
       )}
     </>
   )

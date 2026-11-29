@@ -5,9 +5,9 @@ import { db } from './db'
 /** What the UI provides when creating a catch. Timestamps are set here. */
 export type NewCatch = Omit<Catch, 'id' | 'createdAt' | 'updatedAt'>
 
-export async function addCatch(input: NewCatch): Promise<number> {
-  const now = Date.now()
-  const id = await db.catches.add({ ...input, createdAt: now, updatedAt: now })
+export async function addCatch(newCatch: NewCatch): Promise<number> {
+  const nowMs = Date.now()
+  const id = await db.catches.add({ ...newCatch, createdAt: nowMs, updatedAt: nowMs })
   return id as number
 }
 
@@ -32,8 +32,8 @@ export async function updateCatch(
   id: number,
   changes: Partial<NewCatch>,
 ): Promise<boolean> {
-  const updated = await db.catches.update(id, { ...changes, updatedAt: Date.now() })
-  return updated === 1
+  const updatedCount = await db.catches.update(id, { ...changes, updatedAt: Date.now() })
+  return updatedCount === 1
 }
 
 /**
@@ -42,13 +42,13 @@ export async function updateCatch(
  */
 export async function deleteCatch(id: number): Promise<Catch | undefined> {
   return db.transaction('rw', db.catches, async () => {
-    const existing = await db.catches.get(id)
-    if (existing) await db.catches.delete(id)
-    return existing
+    const catchToDelete = await db.catches.get(id)
+    if (catchToDelete) await db.catches.delete(id)
+    return catchToDelete
   })
 }
 
 /** Puts a deleted catch back with its original id. */
-export async function restoreCatch(record: Catch): Promise<void> {
-  await db.catches.put(record)
+export async function restoreCatch(deletedCatch: Catch): Promise<void> {
+  await db.catches.put(deletedCatch)
 }

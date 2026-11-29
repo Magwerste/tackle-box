@@ -35,40 +35,40 @@ describe('species seed', () => {
 describe('catches repository', () => {
   it('creates and reads a catch with timestamps', async () => {
     const id = await addCatch(pike)
-    const saved = await getCatch(id)
-    expect(saved).toMatchObject({ ...pike, id })
-    expect(saved?.createdAt).toBeTypeOf('number')
+    const savedCatch = await getCatch(id)
+    expect(savedCatch).toMatchObject({ ...pike, id })
+    expect(savedCatch?.createdAt).toBeTypeOf('number')
   })
 
   it('lists catches newest first', async () => {
     await addCatch(pike)
     await addCatch({ ...pike, caughtAt: pike.caughtAt + 1000, speciesId: 'perch' })
-    const list = await listCatches()
-    expect(list.map((c) => c.speciesId)).toEqual(['perch', 'pike'])
+    const catchesNewestFirst = await listCatches()
+    expect(catchesNewestFirst.map((catchRecord) => catchRecord.speciesId)).toEqual(['perch', 'pike'])
   })
 
   it('filters by species using the compound index', async () => {
     await addCatch(pike)
     await addCatch({ ...pike, speciesId: 'perch' })
-    const list = await listCatchesBySpecies('pike')
-    expect(list).toHaveLength(1)
+    const pikeCatches = await listCatchesBySpecies('pike')
+    expect(pikeCatches).toHaveLength(1)
   })
 
   it('updates fields and bumps updatedAt', async () => {
     const id = await addCatch(pike)
-    const before = (await getCatch(id))!.updatedAt
-    await new Promise((r) => setTimeout(r, 5))
+    const updatedAtBefore = (await getCatch(id))!.updatedAt
+    await new Promise((resolve) => setTimeout(resolve, 5))
     expect(await updateCatch(id, { weightG: 2400 })).toBe(true)
-    const after = await getCatch(id)
-    expect(after?.weightG).toBe(2400)
-    expect(after!.updatedAt).toBeGreaterThan(before)
+    const catchAfterUpdate = await getCatch(id)
+    expect(catchAfterUpdate?.weightG).toBe(2400)
+    expect(catchAfterUpdate!.updatedAt).toBeGreaterThan(updatedAtBefore)
   })
 
   it('deletes a catch and can restore it for undo', async () => {
     const id = await addCatch(pike)
-    const removed = await deleteCatch(id)
+    const deletedCatch = await deleteCatch(id)
     expect(await getCatch(id)).toBeUndefined()
-    await restoreCatch(removed!)
+    await restoreCatch(deletedCatch!)
     expect(await getCatch(id)).toMatchObject({ speciesId: 'pike' })
   })
 })

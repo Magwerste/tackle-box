@@ -13,9 +13,9 @@ Built for COMP10013 Dynamic Web Technologies at the University of the West of Sc
 | On device storage with IndexedDB (Dexie) | Done |
 | Catch log with live updates | Done |
 | Installable PWA with offline app shell | Done |
-| Create, edit and delete catches | In progress |
-| Camera: catch photos | Planned |
-| Geolocation: auto pin catches, saved spots, map | Planned |
+| Create, edit and delete catches (with Undo) | Done |
+| Camera: catch photos, with file picker fallback | Done |
+| Geolocation: pin catches to your location | Done (saved spots and map planned) |
 | Weather conditions on save (Open-Meteo) | Planned |
 | Stats and personal bests | Planned |
 
