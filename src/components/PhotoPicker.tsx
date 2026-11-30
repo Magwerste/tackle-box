@@ -87,7 +87,7 @@ export default function PhotoPicker({ photo, onPhotoChange }: PhotoPickerProps) 
           <video
             ref={bindVideo}
             aria-label="Camera preview"
-            className="aspect-[4/3] w-full rounded-2xl bg-loch-900 object-cover"
+            className="aspect-[4/3] max-h-[60dvh] w-full rounded-2xl bg-loch-900 object-cover"
           />
           <div className="grid grid-cols-2 gap-3">
             <button type="button" className={secondaryButtonClass} onClick={() => stopCamera()}>
@@ -106,7 +106,7 @@ export default function PhotoPicker({ photo, onPhotoChange }: PhotoPickerProps) 
         </div>
       ) : previewUrl ? (
         <div className="space-y-3">
-          <img src={previewUrl} alt="Your catch" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+          <img src={previewUrl} alt="Your catch" className="aspect-[4/3] max-h-[60dvh] w-full rounded-2xl object-cover" />
           <div className="grid grid-cols-2 gap-3">
             {isCameraBlocked ? (
               <FileButton label="Retake" icon={RefreshCw} opensPhoneCamera onFileSelected={handleFileSelected} />

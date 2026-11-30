@@ -18,7 +18,7 @@ export default function UndoBar({ message, onUndo, onDismiss, durationMs = 8000 
   return (
     <div
       role="status"
-      className="fixed inset-x-4 bottom-28 z-20 mx-auto flex max-w-md items-center justify-between gap-4 rounded-2xl bg-loch-800 py-2 pr-2 pl-4 text-sand-50 shadow-lg md:bottom-6"
+      className="fixed right-4 bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-4 z-20 mx-auto flex max-w-md items-center justify-between gap-4 rounded-2xl bg-loch-800 py-2 pr-2 pl-4 text-sand-50 shadow-lg md:bottom-6 md:left-28"
     >
       <span>{message}</span>
       <button
