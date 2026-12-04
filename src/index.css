@@ -5,13 +5,15 @@
   --color-loch-50: #eef6f5;
   --color-loch-100: #d5e9e7;
   --color-loch-200: #a9d2cd;
+  --color-loch-300: #7ab3ac;
   --color-loch-400: #4f9c95;
   --color-loch-600: #1f6763;
+  --color-loch-700: #154749;
   --color-loch-800: #0f3d3e;
   --color-loch-900: #0a2a2b;
   --color-lure-400: #f39a5b;
-  --color-lure-500: #e8743b;
-  --color-lure-600: #c95c26;
+  --color-lure-500: #b34a15;
+  --color-lure-600: #983c0e;
   --color-sand-50: #f6f4ef;
   --color-sand-100: #ece8de;
 
@@ -21,9 +23,31 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    color-scheme: light dark;
   }
 
   body {
     @apply bg-sand-50 text-loch-900 antialiased dark:bg-loch-900 dark:text-sand-50;
+  }
+}
+
+.catch-pin {
+  background: var(--color-lure-500);
+  border: 3px solid #fff;
+  border-radius: 9999px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+}
+
+.catch-pin:focus-visible {
+  outline: 3px solid var(--color-lure-400);
+  outline-offset: 2px;
+}
+
+/* OpenStreetMap tiles are light, so invert them to match the dark theme. */
+@media (prefers-color-scheme: dark) {
+  .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
   }
 }

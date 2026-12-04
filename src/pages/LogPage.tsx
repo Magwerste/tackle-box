@@ -9,6 +9,7 @@ import UndoBar from '../components/UndoBar'
 import { listCatches, restoreCatch } from '../db/catches'
 import { db } from '../db/db'
 import type { Catch } from '../types/models'
+import { formatDayHeading } from '../utils/format'
 
 export default function LogPage() {
   // The edit screen sends the catch it just deleted in the navigation state.
@@ -40,6 +41,18 @@ export default function LogPage() {
     [allSpecies],
   )
 
+  // The list is newest first, so catches from the same day are already next to each other.
+  const catchGroups = useMemo(() => {
+    const groups: { heading: string; catches: Catch[] }[] = []
+    for (const catchRecord of catches ?? []) {
+      const heading = formatDayHeading(catchRecord.caughtAt)
+      const lastGroup = groups.at(-1)
+      if (lastGroup?.heading === heading) lastGroup.catches.push(catchRecord)
+      else groups.push({ heading, catches: [catchRecord] })
+    }
+    return groups
+  }, [catches])
+
   const distinctSpeciesCount = useMemo(
     () => new Set((catches ?? []).map((catchRecord) => catchRecord.speciesId)).size,
     [catches],
@@ -47,7 +60,7 @@ export default function LogPage() {
 
   return (
     <>
-      <PageHeader title="Tackle Box" subtitle="Your catch log" />
+      <PageHeader title="Tackle Box" subtitle="Your catch log" showLogo />
 
       {catches === undefined ? (
         <p className="text-loch-600 dark:text-loch-200">Loading catches...</p>
@@ -55,30 +68,36 @@ export default function LogPage() {
         <EmptyState
           icon={Fish}
           title="No catches yet"
-          message="Log your first fish and it will show up here, on the map and in your stats."
+          message="Log your first fish and it will show up here and on the map."
           action={{ label: 'Log a catch', to: '/catch/new' }}
         />
       ) : (
         <>
-          <section aria-label="Summary" className="mb-6 grid grid-cols-2 gap-3">
+          <section aria-label="Summary" className="mb-6 grid grid-cols-2 gap-3 md:max-w-md">
             <div className="rounded-2xl bg-loch-800 p-4 text-sand-50">
               <p className="text-sm opacity-80">Catches</p>
               <p className="text-3xl font-bold">{catches.length}</p>
             </div>
-            <div className="rounded-2xl bg-white p-4 ring-1 ring-loch-100 dark:bg-loch-800 dark:ring-loch-600">
+            <div className="rounded-2xl bg-white p-4 ring-1 ring-loch-100 dark:bg-loch-700 dark:ring-loch-600">
               <p className="text-sm text-loch-600 dark:text-loch-200">Species</p>
               <p className="text-3xl font-bold">{distinctSpeciesCount}</p>
             </div>
           </section>
 
-          <h2 className="mb-3 text-lg font-semibold">Recent catches</h2>
-          <ul className="space-y-3">
-            {catches.map((catchRecord) => (
-              <li key={catchRecord.id}>
-                <CatchCard catchRecord={catchRecord} species={speciesById.get(catchRecord.speciesId)} />
-              </li>
-            ))}
-          </ul>
+          {catchGroups.map((group) => (
+            <section key={group.heading} className="mb-6">
+              <h2 className="mb-3 text-sm font-semibold tracking-wide text-loch-600 uppercase dark:text-loch-200">
+                {group.heading}
+              </h2>
+              <ul className="grid gap-3 lg:grid-cols-2">
+                {group.catches.map((catchRecord) => (
+                  <li key={catchRecord.id}>
+                    <CatchCard catchRecord={catchRecord} species={speciesById.get(catchRecord.speciesId)} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </>
       )}
 

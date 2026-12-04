@@ -19,7 +19,7 @@ export default function CatchCard({ catchRecord, species }: CatchCardProps) {
   return (
     <Link
       to={`/catch/${catchRecord.id}/edit`}
-      className="flex min-h-20 items-center gap-4 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-loch-100 active:scale-[0.99] dark:bg-loch-800 dark:ring-loch-600"
+      className="flex min-h-20 items-center gap-4 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-loch-100 active:scale-[0.99] dark:bg-loch-700 dark:ring-loch-600"
     >
       <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-loch-100 text-loch-600 dark:bg-loch-900 dark:text-loch-200">
         {photoUrl ? (
@@ -34,7 +34,7 @@ export default function CatchCard({ catchRecord, species }: CatchCardProps) {
         {sizeSummary && <p className="text-sm font-medium text-lure-600 dark:text-lure-400">{sizeSummary}</p>}
       </div>
       {catchRecord.released && (
-        <span className="rounded-full bg-loch-100 px-2.5 py-1 text-xs font-medium text-loch-800 dark:bg-loch-900 dark:text-loch-100">
+        <span className="shrink-0 rounded-full bg-loch-100 px-2.5 py-1 text-xs font-medium text-loch-800 dark:bg-loch-900 dark:text-loch-100">
           Released
         </span>
       )}
